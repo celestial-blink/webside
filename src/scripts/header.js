@@ -5,6 +5,8 @@ const clickEvents = {
     openCloseMenu: function () {
         const nav = this.nav();
         nav.classList.toggle('header__nav--open');
+        const body = document.querySelector('body');
+        body.classList.toggle('body--no-scroll');
     }
 };
 

@@ -41,8 +41,7 @@ const devServer = {
     compress: true,
     historyApiFallback: true,
     port: 1197,
-    hot: "only",
-    allowedHosts: "auto",
+    hot: true,
     proxy: {
         "/api": {
             target: "http://localhost:80",
