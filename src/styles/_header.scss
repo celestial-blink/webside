@@ -2,7 +2,8 @@
     display: flex;
     width: 100%;
     background-color: $color-gray;
-    position: relative;
+    position: sticky;
+    top: 0;
     height: 3em;
     color: white;
     align-items: center;
@@ -12,6 +13,11 @@
         background-color: transparent;
         font-size: 2em;
         padding: 0;
+        border: none;
+        color: white;
+        &:hover {
+            background-color: transparent;
+        }
     }
     &__nav {
         position: fixed;
@@ -105,6 +111,7 @@
                         color: white;
                         padding: .5em;
                         font-weight: 300;
+                        transition: background-color .2s;
                         &:hover {
                             background-color: lighten($color-gray, 10%);
                         }
