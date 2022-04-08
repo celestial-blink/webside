@@ -52,6 +52,8 @@ section {
     box-sizing: border-box;
     padding: 1em;
     margin: .3em 0;
+    display: flex;
+    align-items: center;
     @include align-center;
     >img {
         height: 15em;
