@@ -7,9 +7,8 @@
   "scripts": {
     "predeploy": "npm run build",
     "deploy": "gh-pages -d build",
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "set MODE=development && webpack server",
-    "build": "set MODE=production && webpack"
+    "dev": "set MODE=development&& webpack server",
+    "build": "set MODE=production&& webpack"
   },
   "keywords": [],
   "author": "",

@@ -1,6 +1,8 @@
 .about {
     >img {
         display: none;
+        min-height: 320px;
+        min-width: 320px;
     }
     .main {
         text-align: left;

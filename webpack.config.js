@@ -1,11 +1,11 @@
 const path = require('path');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
-const CleanWebpackPlugin = require('clean-webpack-plugin');
-const BundleAnalyzerPlugin = require('webpack-bundle-analyzer');
+const { CleanWebpackPlugin } = require('clean-webpack-plugin');
+const BundleAnalyzerPlugin = require('webpack-bundle-analyzer').BundleAnalyzerPlugin;
 /**@type {import('webpack').Configuration} */
 
-const isProduction = process.env.MODE === 'production';
+const isProduction = process.env.MODE === "production";
 const styles = ["css-loader"];
 styles.unshift(isProduction ? MiniCssExtractPlugin.loader : 'style-loader');
 
@@ -18,8 +18,13 @@ const plugins = [
         title: isProduction ? 'Production' : 'Development'
     })
 ];
+
 if (isProduction) {
-    plugins.unshift(new CleanWebpackPlugin(), new MiniCssExtractPlugin({ filename: 'styles/[name].[contenthash].css' }), new BundleAnalyzerPlugin());
+    plugins.unshift(
+        new CleanWebpackPlugin(),
+        new MiniCssExtractPlugin({ filename: 'styles/[name].[contenthash].css' }),
+        new BundleAnalyzerPlugin()
+    );
 }
 
 const optimization = { runtimeChunk: true };
@@ -28,9 +33,9 @@ if (isProduction) {
     optimization.splitChunks = {
         chunks: 'all',
     },
-    optimization.runtimeChunk = {
-        name: (entrypoint) => `runtimechunk~${entrypoint.name}`
-    };
+        optimization.runtimeChunk = {
+            name: (entrypoint) => `runtimechunk~${entrypoint.name}`
+        };
 }
 
 const devServer = {
@@ -40,7 +45,7 @@ const devServer = {
     },
     compress: true,
     historyApiFallback: true,
-    port: 1197,
+    port: 1111,
     hot: true,
     proxy: {
         "/api": {
@@ -80,7 +85,7 @@ module.exports = {
             },
             {
                 test: /\.html$/,
-                use: 'html-loader',
+                use: 'html-loader'
             },
             {
                 test: /\.(png|jpg|gif)$/,
@@ -100,7 +105,7 @@ module.exports = {
             "@scripts": path.resolve(__dirname, './src/scripts'),
         }
     },
-    plugins: plugins,
-    optimization: optimization,
-    ...(isProduction ? {} : { devServer: devServer })
+    plugins,
+    optimization,
+    ...(isProduction ? {} : { devServer })
 }

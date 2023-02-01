@@ -9,25 +9,30 @@
     align-items: center;
     justify-content: space-between;
     z-index: 2;
+
     &--button {
         background-color: transparent;
         font-size: 2em;
         padding: 0;
         border: none;
         color: white;
+
         &:hover {
             background-color: transparent;
         }
     }
+
     &__nav {
         position: fixed;
         background-color: rgba(0, 0, 0, 0.4);
-        top: 0%;
+        top: 0;
         width: 100%;
         height: 100vh;
-        left: -100%;
+        left: 0;
         display: block;
         color: $color-gray;
+        transform: translateX(-100%);
+        opacity: 0;
         ol {
             box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
             list-style: none;
@@ -40,13 +45,16 @@
             height: 100%;
             width: 80%;
             justify-content: right;
+
             li {
                 width: max-content;
+
                 &:first-of-type {
                     a {
                         padding: 1em 0;
                     }
                 }
+
                 a {
                     display: inline-block;
                     width: 100%;
@@ -56,9 +64,12 @@
             }
         }
     }
+
     &__nav--open {
-        left: 0%;
+        transform: translateX(0%);
+        opacity: 1;
     }
+
     &--helper {
         position: absolute;
         right: 5%;
@@ -73,52 +84,63 @@
         text-align: center;
     }
 }
+
 .body--no-scroll {
     overflow: hidden;
 }
+
 @media (max-width: 768px) {
     .header {
         &__nav {
-            transition: left .2s;
+            transition: transform .1s;
         }
     }
 }
+
 @media (min-width: 768px) {
     body {
         overflow: auto !important;
     }
+
     .header {
         font-size: 1.2em;
+
         &--helper {
             display: none;
         }
+
         &__nav {
-            left: 0 !important;
+            transform: translateX(0);
             position: relative;
             height: max-content;
             background-color: transparent;
+            opacity: 1;
             ol {
                 flex-direction: row;
                 background-color: transparent;
                 box-shadow: none;
                 padding: 0;
                 width: 100%;
+
                 li {
                     &:first-of-type {
                         display: none;
                     }
+
                     a {
                         color: white;
                         padding: .5em;
                         font-weight: 300;
                         transition: background-color .2s;
+
                         &:hover {
                             background-color: lighten($color-gray, 10%);
                         }
-                    }    
+                    }
                 }
             }
         }
+
         &--button {
             display: none;
         }
