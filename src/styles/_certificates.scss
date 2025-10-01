@@ -1,0 +1,50 @@
+.certificates {
+    background-color: $color-dark;
+
+    .main {
+        color: white;
+        gap: 1rem;
+        z-index: 2;
+        position: relative;
+        padding: 4rem 1rem 1rem;
+        @media (min-width: 768px) {
+            padding: 7rem 1rem 1rem;
+        }
+    }
+
+    &__group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+        
+        div {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: .5rem;
+            background-color: $color-dark-slate;
+            padding: .5rem;
+            border-radius: .5rem;
+            box-shadow: 6px 4px 0px rgba(255, 255, 255, 0.3);
+            &:hover {
+                transform: scale(1.05);
+            }
+
+            @media (min-width: 768px) {
+                width: 48.4%;
+            }
+        }
+
+        p {
+            margin: 0;
+        }
+    }
+
+    h2 {
+        margin-bottom: 1rem;
+        @media (min-width: 768px) {
+            font-size: 2rem;
+        }
+    }
+
+}

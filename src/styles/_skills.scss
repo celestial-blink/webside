@@ -1,20 +1,45 @@
 .skills {
-    >img {
-        display: none;
-        min-height: 320px;
-        min-width: 320px;
+    background-color: $color-dark;
+
+    img {
+        height: auto;
+        max-height: 350px;
+        width: 80%;
+        object-fit: contain;
+        z-index: 1;
     }
+
     h2 {
         width: 100%;
-        margin: 0 .5em;
+        text-align: left;
     }
+
     .main {
+        display: flex;
+        padding: 4rem 1rem 1rem;
+        color: white;
+        align-items: center;
+        gap: 1rem;
+        z-index: 1;
+        position: relative;
+        flex-direction: column;
+
+        @media (min-width: 768px) {
+            flex-direction: row;
+            align-items: flex-end;
+            gap: 3rem;
+        }
+    }
+
+    &__group {
         @include align-center;
         width: 100%;
         position: relative;
         flex-direction: row;
         flex-wrap: wrap;
         text-align: center;
+        gap: .5rem;
+
         svg {
             circle {
                 fill: none;
@@ -24,21 +49,28 @@
                 width: 100%;
                 stroke-dasharray: 283;
                 stroke-dashoffset: 283;
+
                 &:first-of-type {
                     stroke-dashoffset: 0;
                     stroke: lighten($color-gray, 44%);
                 }
+
                 &:last-of-type {
-                    stroke-dashoffset: calc( 283 - (283 * var(--data-porcent)) / 100);
-                    stroke: $color-gray;
+                    stroke-dashoffset: calc(283 - (283 * var(--data-porcent)) / 100);
+                    stroke: $color-blue;
                 }
             }
         }
+        @media (min-width: 768px) {
+            flex-direction: row;
+        }
     }
+
     &__skill {
         position: relative;
         margin: .5em;
         text-align: center;
+
         span {
             position: absolute;
             top: -15%;
@@ -49,6 +81,7 @@
             font-size: 1.8em;
             height: min-content;
         }
+
         p {
             margin: 0;
         }
@@ -60,11 +93,13 @@
         >img {
             display: block;
         }
+
         h2 {
             text-align: center;
+            font-size: 2rem;
         }
+
         .main {
-            justify-content: center;
             padding: 0 .5em;
         }
     }

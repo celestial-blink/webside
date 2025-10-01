@@ -1,50 +1,59 @@
 .projects {
+    background-color: $color-dark-slate;
+
     h2 {
         width: 100%;
-        margin: 0 .5em;
+        @media (min-width: 768px) {
+            font-size: 2rem;
+        }
     }
-    button {
-        padding: .5em;
-    }
+
     .main {
-        width: 100%;
-        flex-direction: row;
-        flex-wrap: wrap;
-        @include align-center;
-        text-align: center;
+        display: flex;
+        padding: 3rem 0;
+        flex-direction: column;
+        color: white;
+        gap: 1rem;
+        z-index: 1;
+        position: relative;
+        padding: 4rem 1rem 1rem;
+        @media (min-width: 768px) {
+            padding: 7rem 1rem 1rem;
+        }
+
     }
+
+    &__group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+    }
+
     &__project {
         position: relative;
-        margin: .5em;
         text-align: left;
-        max-width: 300px;
         padding: .5em;
         border-radius: 5px;
-        box-shadow: 0 0 5px rgba(0, 0, 0, .4);
         transition: transform .2s;
+        background-color: $color-dark;
+        display: flex;
+        flex-direction: column;
+        gap: .5rem;
+
         &:hover {
             transform: scale(1.05);
         }
+
         img {
             border-radius: 5px 5px 0 0;
             width: 100%;
         }
-        p {
-            font-size: .9em;
-        }
-    }
-}
 
-@media (min-width: 768px) {
-    .projects {
-        &__project {
-            max-width: 280px;
+        @media (min-width: 640px) {
+            width: calc((100% / 2) - 1rem);
         }
-        h2 {
-            text-align: center;
-        }
-        .main {
-            justify-content: center;
+        @media (min-width: 768px) {
+            width: calc((100% / 3) - 1rem);
         }
     }
 }

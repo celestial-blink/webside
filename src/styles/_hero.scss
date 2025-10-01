@@ -1,33 +1,77 @@
+.section__hero {
+    background-color: $color-dark;
+    width: 100%;
+}
+
 .hero {
-    >img {
-        display: none;
-        min-height: 320px;
-        min-width: 320px;
+    color: white;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    display: flex;
+
+    img {
+        height: 350px;
+        width: 90%;
+        object-fit: contain;
+        flex: none;
     }
+
     .main {
         width: 100%;
-        display: flex;
         flex-direction: column;
-        align-items: center;
+        display: flex;
+        gap: .5rem;
+
         img {
             border-radius: 50%;
         }
+
         p {
-            font-weight: 300;
             max-width: 700px;
+            font-size: 1.2rem;
         }
+    }
+
+    h2 {
+        color: $color-blue-light;
+        font-size: 2rem;
+    }
+
+    ul {
+        display: flex;
+        list-style: none;
+        font-size: 2rem;
+        gap: .6rem;
+        margin: 0;
+        padding: 0;
     }
 }
 
 @media (min-width: 768px) {
     .hero {
-        @include align-center;
-        >img {
-            display: block;
+        flex-direction: row;
+        gap: 3rem;
+
+        img {
+            height: 320px;
+            width: 320px;
         }
+
+        h2 {
+            font-size: 3rem;
+        }
+
         .main {
-            padding: 0 .5em;
             text-align: center;
+            align-items: center;
+            p {
+                font-size: 1.5rem;
+            }
+        }
+
+        ul {
+            font-size: 2.3rem;
         }
     }
 }
